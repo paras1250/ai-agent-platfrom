@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
+import { LogoIcon } from './icons/LogoIcon';
 
 interface LoginProps {
   onLogin: (username: string, password: string) => { success: boolean, message: string };
+  onSwitchToRegister: () => void;
 }
 
-export const Login: React.FC<LoginProps> = ({ onLogin }) => {
+export const Login: React.FC<LoginProps> = ({ onLogin, onSwitchToRegister }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -23,8 +25,8 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
       <div className="max-w-md w-full space-y-8">
         <div>
             <div className="text-3xl font-bold text-gray-800 dark:text-white flex items-center justify-center">
-                <svg className="w-10 h-10 mr-3 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 16v-2m8-8h2M4 12H2m15.364 6.364l1.414 1.414M4.222 4.222l1.414 1.414m12.728 0l-1.414 1.414M5.636 18.364l-1.414 1.414M12 16a4 4 0 110-8 4 4 0 010 8z"></path></svg>
-                <span>AgentForge</span>
+                <LogoIcon className="w-10 h-10 mr-3 text-blue-500" />
+                <span>Conversio <span className="text-blue-400">AI</span></span>
             </div>
           <h2 className="mt-6 text-center text-2xl font-extrabold text-gray-900 dark:text-white">
             Sign in to your account
@@ -81,6 +83,12 @@ export const Login: React.FC<LoginProps> = ({ onLogin }) => {
             </button>
           </div>
         </form>
+         <p className="mt-2 text-center text-sm text-gray-600 dark:text-gray-400">
+            Don't have an account?{' '}
+            <a href="#" onClick={(e) => { e.preventDefault(); onSwitchToRegister(); }} className="font-medium text-blue-600 hover:text-blue-500">
+                Sign up
+            </a>
+        </p>
       </div>
     </div>
   );

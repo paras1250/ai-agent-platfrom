@@ -73,12 +73,12 @@ const KnowledgeTab: React.FC<{agent: Agent; updateAgentContext: (agentId: string
 
 const SettingsTab: React.FC<{ agent: Agent }> = ({ agent }) => {
     const embedScript = `<script>
-  window.agentForgeConfig = {
+  window.conversioAiConfig = {
     apiKey: "${agent.apiKey}",
     agentId: "${agent.id}"
   };
 </script>
-<script src="https://cdn.agentforge.com/widget.js" defer></script>`;
+<script src="https://cdn.conversio.ai/widget.js" defer></script>`;
 
     return (
         <div className="space-y-8">

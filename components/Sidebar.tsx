@@ -5,6 +5,7 @@ import { AgentsIcon } from './icons/AgentsIcon';
 import { AnalyticsIcon } from './icons/AnalyticsIcon';
 import { SettingsIcon } from './icons/SettingsIcon';
 import { AdminIcon } from './icons/AdminIcon';
+import { LogoIcon } from './icons/LogoIcon';
 
 interface SidebarProps {
   user: User;
@@ -60,8 +61,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ user, activeView, setActiveVie
         <div className={`fixed inset-y-0 left-0 z-30 w-64 px-4 py-5 overflow-y-auto bg-white dark:bg-slate-800 border-r dark:border-slate-700 transform ${isOpen ? 'translate-x-0' : '-translate-x-full'} transition-transform duration-300 ease-in-out md:relative md:translate-x-0`}>
           <div className="flex items-center justify-between mb-10">
             <div className="text-2xl font-bold text-gray-800 dark:text-white flex items-center">
-                <svg className="w-8 h-8 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6V4m0 16v-2m8-8h2M4 12H2m15.364 6.364l1.414 1.414M4.222 4.222l1.414 1.414m12.728 0l-1.414 1.414M5.636 18.364l-1.414 1.414M12 16a4 4 0 110-8 4 4 0 010 8z"></path></svg>
-                <span>AgentForge</span>
+                <LogoIcon className="w-8 h-8 mr-2 text-blue-500" />
+                <span>Conversio <span className="text-blue-400">AI</span></span>
             </div>
           </div>
           <nav className="space-y-2">

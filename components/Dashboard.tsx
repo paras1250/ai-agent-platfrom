@@ -19,7 +19,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ user, setActiveView, onNew
   return (
     <div>
       <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-2">Welcome back, {user.name.split(' ')[0]}!</h1>
-      <p className="text-gray-600 dark:text-gray-400 mb-8">Here's a quick overview of your AgentForge platform.</p>
+      <p className="text-gray-600 dark:text-gray-400 mb-8">Here's a quick overview of your Conversio AI platform.</p>
       
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <StatCard title="Active Agents" value={3} description="Total agents created" />

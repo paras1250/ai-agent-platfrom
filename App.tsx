@@ -7,13 +7,14 @@ import { AnalyticsDashboard } from './components/AnalyticsDashboard';
 import { AdminDashboard } from './components/AdminDashboard';
 import { Settings } from './components/Settings';
 import { Login } from './components/Login';
+import { Register } from './components/Register';
 import { AddAgentModal } from './components/AddAgentModal';
 import { DeleteConfirmationModal } from './components/DeleteConfirmationModal';
 import { View, Agent, User } from './types';
 
 // --- MOCK DATABASE ---
 const mockUsers: User[] = [
-    { id: 'user-1', username: 'admin', password: 'admin123', name: 'Admin User', email: 'admin@agentforge.com', role: 'admin', organization: { name: 'AgentForge HQ' }, status: 'active', joinedAt: '2023-01-15', lastLoginAt: new Date().toISOString() },
+    { id: 'user-1', username: 'admin', password: 'admin123', name: 'Admin User', email: 'admin@conversio.ai', role: 'admin', organization: { name: 'Conversio AI HQ' }, status: 'active', joinedAt: '2023-01-15', lastLoginAt: new Date().toISOString() },
     { id: 'user-2', username: 'user', password: 'user123', name: 'Alex Doe', email: 'alex.doe@acme.inc', role: 'user', organization: { name: 'Acme Inc.' }, status: 'active', joinedAt: '2023-08-20', lastLoginAt: '2023-10-26T10:00:00Z' },
     { id: 'user-3', username: 'emily', password: 'password', name: 'Emily Carter', email: 'emily.carter@innovate.llc', role: 'user', organization: { name: 'Innovate LLC' }, status: 'suspended', joinedAt: '2023-09-01', lastLoginAt: '2023-10-25T14:30:00Z' },
 ];
@@ -38,6 +39,7 @@ const App: React.FC = () => {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [agentToDelete, setAgentToDelete] = useState<Agent | null>(null);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [authView, setAuthView] = useState<'login' | 'register'>('login');
 
   const handleLogin = (username: string, password: string): { success: boolean, message: string } => {
     const user = users.find(u => u.username === username && u.password === password);
@@ -57,8 +59,33 @@ const App: React.FC = () => {
     return { success: false, message: 'Invalid username or password.' };
   };
 
+  const handleRegister = (name: string, username: string, email: string, password: string): { success: boolean, message: string } => {
+    if (users.some(u => u.username === username)) {
+        return { success: false, message: 'Username is already taken.' };
+    }
+    const newUser: User = {
+        id: `user-${Date.now()}`,
+        username,
+        password,
+        name,
+        email,
+        role: 'user',
+        organization: { name: `${name}'s Company` },
+        status: 'active',
+        joinedAt: new Date().toISOString(),
+        lastLoginAt: new Date().toISOString(),
+    };
+    setUsers(prev => [...prev, newUser]);
+    setCurrentUser(newUser);
+    setActiveView(View.Dashboard);
+    setSelectedAgent(null);
+    return { success: true, message: 'Registration successful!' };
+  };
+
+
   const handleLogout = () => {
     setCurrentUser(null);
+    setAuthView('login');
   };
 
   const openAddModal = () => setIsAddModalOpen(true);
@@ -189,7 +216,10 @@ const App: React.FC = () => {
   }, [activeView, agents, users, selectedAgent, currentUser, userAgents]);
 
   if (!currentUser) {
-    return <Login onLogin={handleLogin} />;
+    if (authView === 'register') {
+        return <Register onRegister={handleRegister} onSwitchToLogin={() => setAuthView('login')} />;
+    }
+    return <Login onLogin={handleLogin} onSwitchToRegister={() => setAuthView('register')} />;
   }
 
   return (
