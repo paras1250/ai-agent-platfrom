@@ -1,0 +1,5 @@
+{
+  "name": "Copy of AI agent ",
+  "description": "A platform to create and manage AI chatbots from your documents. This application provides a dashboard to manage data sources, interact with the chatbot, view analytics, and get embeddable scripts.",
+  "requestFramePermissions": []
+}
